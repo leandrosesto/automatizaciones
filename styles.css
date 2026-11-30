@@ -346,8 +346,14 @@ button { font: inherit; }
 .hero-figure:hover .frame { animation-play-state: paused; }
 
 /* ---------- Aparición suave ---------- */
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
-.js .reveal.in { opacity: 1; transform: none; }
+/* El contenido es siempre visible (opacidad 1): la animación solo mueve,
+   así buscadores y usuarios sin JS o sin scroll ven todo el texto. */
+.js .reveal { transform: translateY(14px); transition: transform .5s ease; }
+.js .reveal.in { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal, .js .reveal .frame, .js .reveal .about-photo img { transform: none; transition: none; }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
